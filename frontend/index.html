@@ -1,1 +1,361 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#17283D">
+  <meta name="description" content="JUAN DRIVE Car Rental Management System">
+
+  <title>JUAN DRIVE | Management System</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="js/utils.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+      <div class="brand-icon">JD</div>
+      <div>
+        <h2>JUAN DRIVE</h2>
+        <span>CAR RENTAL</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">MAIN MENU</div>
+
+    <nav class="navigation" aria-label="Main navigation">
+
+      <button class="nav-link active" data-page="dashboard">
+        <span class="nav-icon">▦</span> Dashboard
+      </button>
+
+      <button class="nav-link" data-page="bookings">
+        <span class="nav-icon">▣</span> Bookings
+      </button>
+
+      <button class="nav-link" data-page="calendar">
+        <span class="nav-icon">▦</span> Calendar
+      </button>
+
+      <button class="nav-link" data-page="fleet">
+        <span class="nav-icon">▰</span> Fleet Management
+      </button>
+
+      <button class="nav-link" data-page="customers">
+        <span class="nav-icon">♙</span> Customers
+      </button>
+
+      <div class="sidebar-label">FINANCIAL MANAGEMENT</div>
+
+      <button class="nav-link" data-page="payments">
+        <span class="nav-icon">₱</span> Payments
+      </button>
+
+      <button class="nav-link" data-page="income">
+        <span class="nav-icon">↗</span> Income
+      </button>
+
+      <button class="nav-link" data-page="expenses">
+        <span class="nav-icon">↙</span> Expenses
+      </button>
+
+      <div class="sidebar-label">OPERATIONS</div>
+
+      <button class="nav-link" data-page="maintenance">
+        <span class="nav-icon">⚙</span> Maintenance
+      </button>
+
+      <button class="nav-link" data-page="contracts">
+        <span class="nav-icon">▤</span> Contracts
+      </button>
+
+      <button class="nav-link" data-page="reports">
+        <span class="nav-icon">▥</span> Reports
+      </button>
+
+      <div class="sidebar-label">SYSTEM</div>
+
+      <button class="nav-link" data-page="settings">
+        <span class="nav-icon">⚙</span> Settings
+      </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="profile-avatar">JD</div>
+      <div>
+        <strong>Business Owner</strong>
+        <span>Administrator</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"
+          aria-label="Toggle navigation">☰</button>
+
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="currentDate">Business Overview</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="timezone-label">PHILIPPINES · PHP</span>
+        <button class="icon-button" aria-label="Notifications">♧</button>
+        <div class="top-avatar">JD</div>
+      </div>
+
+    </header>
+
+    <section class="page-container">
+
+      <section class="page-view active" id="page-dashboard">
+
+        <div class="welcome-row">
+          <div>
+            <h2>Welcome to JUAN DRIVE</h2>
+            <p>Here's what's happening with your business.</p>
+          </div>
+
+          <button class="primary-button" id="refreshDashboard">
+            ↻ Refresh Data
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <h3>Business Overview</h3>
+          <span class="live-indicator">Database connection pending</span>
+        </div>
+
+        <div class="kpi-grid">
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Total Revenue</span>
+              <span class="kpi-icon gold">₱</span>
+            </div>
+            <h2 id="totalRevenue">₱0.00</h2>
+            <small>Recognized rental revenue</small>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Total Expenses</span>
+              <span class="kpi-icon red">↘</span>
+            </div>
+            <h2 id="totalExpenses">₱0.00</h2>
+            <small>Recorded business expenses</small>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Net Profit</span>
+              <span class="kpi-icon green">↗</span>
+            </div>
+            <h2 id="netProfit">₱0.00</h2>
+            <small>Recognized revenue less expenses</small>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span>Outstanding</span>
+              <span class="kpi-icon orange">!</span>
+            </div>
+            <h2 id="outstanding">₱0.00</h2>
+            <small>Uncollected booking balances</small>
+          </article>
+
+        </div>
+
+        <div class="section-heading">
+          <h3>Rental Operations</h3>
+        </div>
+
+        <div class="kpi-grid">
+
+          <article class="kpi-card">
+            <span>Total Bookings</span>
+            <h2 id="totalBookings">0</h2>
+          </article>
+
+          <article class="kpi-card">
+            <span>Active Rentals</span>
+            <h2 id="activeRentals">0</h2>
+          </article>
+
+          <article class="kpi-card">
+            <span>Available Vehicles</span>
+            <h2 id="availableVehicles">0</h2>
+          </article>
+
+          <article class="kpi-card">
+            <span>Completed Rentals</span>
+            <h2 id="completedRentals">0</h2>
+          </article>
+
+        </div>
+
+        <div class="content-grid">
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Recent Activity</h3>
+              <span>Latest records</span>
+            </div>
+
+            <div class="empty-state">
+              <div class="empty-icon">▤</div>
+              <h4>No transactions yet</h4>
+              <p>Business activity will appear here when records are added.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <h3>Vehicle Availability</h3>
+            </div>
+
+            <div class="empty-state">
+              <div class="empty-icon">▰</div>
+              <h4>No vehicles registered</h4>
+              <p>Add your fleet to begin monitoring availability.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </section>
+
+      <section class="page-view" id="page-bookings">
+        <div class="welcome-row">
+          <div>
+            <h2>Booking Management</h2>
+            <p>Manage reservations, pickups and returns.</p>
+          </div>
+          <button class="primary-button" id="addBooking">
+            + New Booking
+          </button>
+        </div>
+        <div class="panel empty-state">
+          <h3>Booking records</h3>
+          <p>Booking management will be connected to the database in the next development phase.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-calendar">
+        <h2>Rental Calendar</h2>
+        <div class="panel empty-state">
+          <p>Your rental calendar will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-fleet">
+        <div class="welcome-row">
+          <div>
+            <h2>Fleet Management</h2>
+            <p>Manage your vehicles and rental rates.</p>
+          </div>
+          <button class="primary-button" id="addVehicle">
+            + Add Vehicle
+          </button>
+        </div>
+        <div class="panel empty-state">
+          <p>No vehicle records are currently displayed.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-customers">
+        <h2>Customer Management</h2>
+        <div class="panel empty-state">
+          <p>Customer records will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-payments">
+        <h2>Payment Management</h2>
+        <div class="panel empty-state">
+          <p>Payment transactions will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-income">
+        <h2>Income Management</h2>
+        <div class="panel empty-state">
+          <p>Income records will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-expenses">
+        <h2>Expense Management</h2>
+        <div class="panel empty-state">
+          <p>Expense records will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-maintenance">
+        <h2>Maintenance Management</h2>
+        <div class="panel empty-state">
+          <p>Vehicle maintenance records will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-contracts">
+        <h2>Contracts and Documents</h2>
+        <div class="panel empty-state">
+          <p>Rental agreements and documents will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-reports">
+        <h2>Business Reports</h2>
+        <div class="panel empty-state">
+          <p>Financial and operational reports will appear here.</p>
+        </div>
+      </section>
+
+      <section class="page-view" id="page-settings">
+        <h2>System Settings</h2>
+        <div class="panel">
+          <h3>Business Information</h3>
+          <p>JUAN DRIVE CAR RENTAL</p>
+          <p>Santa Rosa, Laguna, Philippines</p>
+          <p>Currency: PHP</p>
+          <p>Timezone: Asia/Manila</p>
+        </div>
+      </section>
+
+    </section>
+
+    <footer class="footer">
+      JUAN DRIVE CAR RENTAL · MANAGEMENT SYSTEM
+      <span>Version 1.0</span>
+    </footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>
+
