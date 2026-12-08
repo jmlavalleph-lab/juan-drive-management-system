@@ -270,20 +270,213 @@
         </div>
       </section>
 
-      <section class="page-view" id="page-fleet">
-        <div class="welcome-row">
-          <div>
-            <h2>Fleet Management</h2>
-            <p>Manage your vehicles and rental rates.</p>
-          </div>
-          <button class="primary-button" id="addVehicle">
-            + Add Vehicle
-          </button>
+
+<section class="page-view" id="page-fleet">
+
+  <div class="welcome-row">
+    <div>
+      <h2>Fleet Management</h2>
+      <p>Manage your vehicles, rental rates and availability.</p>
+    </div>
+
+    <button class="primary-button" id="addVehicle">
+      + Add Vehicle
+    </button>
+  </div>
+
+  <div class="kpi-grid">
+
+    <article class="kpi-card">
+      <span>Total Vehicles</span>
+      <h2 id="fleetTotal">0</h2>
+    </article>
+
+    <article class="kpi-card">
+      <span>Available</span>
+      <h2 id="fleetAvailable">0</h2>
+    </article>
+
+    <article class="kpi-card">
+      <span>Rented</span>
+      <h2 id="fleetRented">0</h2>
+    </article>
+
+    <article class="kpi-card">
+      <span>Under Maintenance</span>
+      <h2 id="fleetMaintenance">0</h2>
+    </article>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="panel-header">
+      <h3>Registered Vehicles</h3>
+      <span id="fleetRecordCount">0 vehicles</span>
+    </div>
+
+    <div class="table-container">
+      <table class="data-table" id="vehicleTable">
+
+        <thead>
+          <tr>
+            <th>Vehicle</th>
+            <th>Plate Number</th>
+            <th>Transmission</th>
+            <th>Daily Rate</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="vehicleTableBody">
+          <tr>
+            <td colspan="6" class="empty-state">
+              No vehicles registered yet.
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+  <div class="panel" id="vehicleFormPanel" hidden>
+
+    <div class="panel-header">
+      <h3 id="vehicleFormTitle">Register New Vehicle</h3>
+    </div>
+
+    <form id="vehicleForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="vehicleName">Vehicle Name</label>
+          <input id="vehicleName" name="name"
+            type="text" placeholder="e.g. Toyota Vios" required>
         </div>
-        <div class="panel empty-state">
-          <p>No vehicle records are currently displayed.</p>
+
+        <div class="form-group">
+          <label for="vehicleMake">Make</label>
+          <input id="vehicleMake" name="make"
+            type="text" placeholder="e.g. Toyota" required>
         </div>
-      </section>
+
+        <div class="form-group">
+          <label for="vehicleModel">Model</label>
+          <input id="vehicleModel" name="model"
+            type="text" placeholder="e.g. Vios" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleYear">Year</label>
+          <input id="vehicleYear" name="year"
+            type="number" min="1900" max="2100" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleVariant">Variant</label>
+          <input id="vehicleVariant" name="variant"
+            type="text" placeholder="e.g. 1.3 E CVT">
+        </div>
+
+        <div class="form-group">
+          <label for="vehiclePlate">Plate Number</label>
+          <input id="vehiclePlate" name="plateNumber"
+            type="text" placeholder="e.g. ABC 1234" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleColor">Color</label>
+          <input id="vehicleColor" name="color"
+            type="text" placeholder="e.g. White">
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleTransmission">Transmission</label>
+          <select id="vehicleTransmission" name="transmission" required>
+            <option value="">Select transmission</option>
+            <option value="Automatic">Automatic</option>
+            <option value="Manual">Manual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleFuel">Fuel Type</label>
+          <select id="vehicleFuel" name="fuelType" required>
+            <option value="">Select fuel type</option>
+            <option value="Gasoline">Gasoline</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Electric">Electric</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleSeats">Seating Capacity</label>
+          <input id="vehicleSeats" name="seatingCapacity"
+            type="number" min="1" max="100" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleDailyRate">Daily Rate (₱)</label>
+          <input id="vehicleDailyRate" name="dailyRate"
+            type="number" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleWeeklyRate">Weekly Rate (₱)</label>
+          <input id="vehicleWeeklyRate" name="weeklyRate"
+            type="number" min="0" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleMonthlyRate">Monthly Rate (₱)</label>
+          <input id="vehicleMonthlyRate" name="monthlyRate"
+            type="number" min="0" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleStatus">Vehicle Status</label>
+          <select id="vehicleStatus" name="status" required>
+            <option value="Available">Available</option>
+            <option value="Rented">Rented</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="vehicleMileage">Current Mileage (km)</label>
+          <input id="vehicleMileage" name="currentMileage"
+            type="number" min="0" value="0">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="vehicleNotes">Notes</label>
+        <textarea id="vehicleNotes" name="notes"
+          rows="3" placeholder="Additional vehicle information"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-button"
+          id="cancelVehicle">Cancel</button>
+
+        <button type="submit" class="primary-button">
+          Save Vehicle
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</section>
+
 
       <section class="page-view" id="page-customers">
         <h2>Customer Management</h2>
