@@ -406,3 +406,176 @@ button {
   justify-content: space-between;
 }
 
+
+/* =========================================
+   VEHICLE MANAGEMENT FORM
+========================================= */
+
+#vehicleFormPanel {
+  margin-top: 24px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 4px 18px rgba(20, 40, 65, 0.04);
+}
+
+#vehicleFormPanel[hidden] {
+  display: none !important;
+}
+
+#vehicleFormPanel .panel-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+#vehicleFormTitle {
+  font-size: 18px;
+  color: var(--navy);
+}
+
+#vehicleForm {
+  width: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a6afbb;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 173, 88, .13);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.secondary-button {
+  background: #f1f3f6;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background .2s;
+}
+
+.secondary-button:hover {
+  background: #e5e9ef;
+}
+
+/* VEHICLE TABLE */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  text-align: left;
+}
+
+.data-table th {
+  background: #f7f8fa;
+  color: #647184;
+  padding: 14px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 15px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table tbody tr:hover {
+  background: #fafbfd;
+}
+
+/* RESPONSIVE VEHICLE FORM */
+
+@media (max-width: 700px) {
+  #vehicleFormPanel {
+    padding: 18px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  .data-table {
+    min-width: 650px;
+  }
+}
