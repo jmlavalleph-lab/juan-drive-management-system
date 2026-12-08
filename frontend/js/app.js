@@ -21,15 +21,20 @@ function testBackendConnection() {
 
   let completed = false;
 
+  const timeout = setTimeout(() => {
+    if (completed) return;
+    cleanup();
+    updateConnectionStatus("Connection timed out.");
+  }, 15000);
+
   function cleanup() {
     completed = true;
     script.remove();
+    clearTimeout(timeout);
 
     if (window[callbackName] === handleResponse) {
       delete window[callbackName];
     }
-
-    clearTimeout(timeout);
   }
 
   function handleResponse(response) {
@@ -40,11 +45,9 @@ function testBackendConnection() {
         "Backend connected: " + response.application,
         true
       );
-
       console.info("JUAN DRIVE backend connected.", response);
     } else {
-      updateConnectionStatus("Backend returned an invalid response.");
-      console.error("Invalid backend response:", response);
+      updateConnectionStatus("Invalid backend response.");
     }
   }
 
@@ -52,19 +55,9 @@ function testBackendConnection() {
 
   script.onerror = () => {
     if (completed) return;
-
     cleanup();
     updateConnectionStatus("Backend connection failed.");
-    console.error("Could not load the Apps Script endpoint.");
   };
-
-  const timeout = setTimeout(() => {
-    if (completed) return;
-
-    cleanup();
-    updateConnectionStatus("Connection timed out.");
-    console.error("JUAN DRIVE backend request timed out.");
-  }, 15000);
 
   script.src =
     JUAN_DRIVE_API +
@@ -76,6 +69,37 @@ function testBackendConnection() {
   document.head.appendChild(script);
 }
 
+function initializeVehicleForm() {
+  const addButton = document.getElementById("addVehicle");
+  const cancelButton = document.getElementById("cancelVehicle");
+  const formPanel = document.getElementById("vehicleFormPanel");
+  const vehicleForm = document.getElementById("vehicleForm");
+
+  if (!addButton || !cancelButton || !formPanel || !vehicleForm) return;
+
+  addButton.addEventListener("click", () => {
+    formPanel.hidden = false;
+    formPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+
+  cancelButton.addEventListener("click", () => {
+    vehicleForm.reset();
+    formPanel.hidden = true;
+  });
+
+  vehicleForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    alert(
+      "Vehicle registration form is working! " +
+      "Database saving will be added in the next phase."
+    );
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const dateElement = JuanDriveUtils.element("currentDate");
 
@@ -85,13 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const refreshButton = JuanDriveUtils.element("refreshDashboard");
 
-  refreshButton.addEventListener("click", () => {
-    dateElement.textContent =
-      "Last refreshed: " + JuanDriveUtils.today();
+  if (refreshButton) {
+    refreshButton.addEventListener("click", () => {
+      dateElement.textContent =
+        "Last refreshed: " + JuanDriveUtils.today();
 
-    testBackendConnection();
-  });
+      testBackendConnection();
+    });
+  }
 
+  initializeVehicleForm();
   testBackendConnection();
 
   console.info("JUAN DRIVE frontend initialized.");
