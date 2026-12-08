@@ -69,16 +69,21 @@ function testBackendConnection() {
   document.head.appendChild(script);
 }
 
+
 function initializeVehicleForm() {
   const addButton = document.getElementById("addVehicle");
   const cancelButton = document.getElementById("cancelVehicle");
   const formPanel = document.getElementById("vehicleFormPanel");
   const vehicleForm = document.getElementById("vehicleForm");
 
-  if (!addButton || !cancelButton || !formPanel || !vehicleForm) return;
+  if (!addButton || !cancelButton || !formPanel || !vehicleForm) {
+    console.error("Vehicle form elements are missing.");
+    return;
+  }
 
   addButton.addEventListener("click", () => {
     formPanel.hidden = false;
+
     formPanel.scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -95,7 +100,7 @@ function initializeVehicleForm() {
 
     alert(
       "Vehicle registration form is working! " +
-      "Database saving will be added in the next phase."
+      "Database saving will be added next."
     );
   });
 }
