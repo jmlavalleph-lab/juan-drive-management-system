@@ -4,6 +4,8 @@
 
 // Temporary vehicle storage (will be replaced by Google Sheets later)
 const registeredVehicles = [];
+let editingVehicleId = null;
+
 
 function renderVehicleTable() {
   const tableBody = document.getElementById("vehicleTableBody");
@@ -27,36 +29,42 @@ function renderVehicleTable() {
     registeredVehicles.forEach(vehicle => {
       const row = document.createElement("tr");
 
-      const vehicleCell = document.createElement("td");
-      vehicleCell.textContent =
-        `${vehicle.name} (${vehicle.year})`;
-
-      const plateCell = document.createElement("td");
-      plateCell.textContent = vehicle.plateNumber;
-
-      const transmissionCell = document.createElement("td");
-      transmissionCell.textContent = vehicle.transmission;
-
-      const rateCell = document.createElement("td");
-      rateCell.textContent =
+      const values = [
+        `${vehicle.name} (${vehicle.year})`,
+        vehicle.plateNumber,
+        vehicle.transmission,
         vehicle.dailyRate === null
           ? "Not set"
-          : JuanDriveUtils.currency(vehicle.dailyRate);
+          : JuanDriveUtils.currency(vehicle.dailyRate),
+        vehicle.status
+      ];
 
-      const statusCell = document.createElement("td");
-      statusCell.textContent = vehicle.status;
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
 
       const actionsCell = document.createElement("td");
-      actionsCell.textContent = "—";
+      const editButton = document.createElement("button");
+      const deleteButton = document.createElement("button");
 
-      row.append(
-        vehicleCell,
-        plateCell,
-        transmissionCell,
-        rateCell,
-        statusCell,
-        actionsCell
-      );
+      editButton.type = "button";
+      editButton.textContent = "Edit";
+      editButton.className = "secondary-button";
+      editButton.addEventListener("click", () => {
+        editVehicle(vehicle.id);
+      });
+
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete";
+      deleteButton.className = "secondary-button";
+      deleteButton.addEventListener("click", () => {
+        deleteVehicle(vehicle.id);
+      });
+
+      actionsCell.append(editButton, deleteButton);
+      row.appendChild(actionsCell);
 
       tableBody.appendChild(row);
     });
@@ -70,6 +78,88 @@ function renderVehicleTable() {
   }
 
   updateFleetCounters();
+}
+
+function editVehicle(vehicleId) {
+  const vehicle = registeredVehicles.find(
+    item => item.id === vehicleId
+  );
+
+  if (!vehicle) {
+    alert("Vehicle record not found.");
+    return;
+  }
+
+  const formPanel = document.getElementById("vehicleFormPanel");
+  const vehicleForm = document.getElementById("vehicleForm");
+
+  if (!formPanel || !vehicleForm) return;
+
+  editingVehicleId = vehicleId;
+
+  const fields = {
+    vehicleName: vehicle.name,
+    vehicleMake: vehicle.make,
+    vehicleModel: vehicle.model,
+    vehicleYear: vehicle.year,
+    vehicleVariant: vehicle.variant,
+    vehiclePlate: vehicle.plateNumber,
+    vehicleColor: vehicle.color,
+    vehicleTransmission: vehicle.transmission,
+    vehicleFuel: vehicle.fuelType,
+    vehicleSeats: vehicle.seatingCapacity,
+    vehicleDailyRate: vehicle.dailyRate ?? "",
+    vehicleWeeklyRate: vehicle.weeklyRate ?? "",
+    vehicleMonthlyRate: vehicle.monthlyRate ?? "",
+    vehicleStatus: vehicle.status,
+    vehicleMileage: vehicle.currentMileage,
+    vehicleNotes: vehicle.notes
+  };
+
+  Object.entries(fields).forEach(([id, value]) => {
+    const field = document.getElementById(id);
+    if (field) field.value = value ?? "";
+  });
+
+  const heading = formPanel.querySelector("h2, h3");
+  if (heading) heading.textContent = "Edit Vehicle";
+
+  const saveButton = vehicleForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  if (saveButton) saveButton.textContent = "Update Vehicle";
+
+  formPanel.hidden = false;
+  formPanel.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function deleteVehicle(vehicleId) {
+  const vehicleIndex = registeredVehicles.findIndex(
+    item => item.id === vehicleId
+  );
+
+  if (vehicleIndex === -1) {
+    alert("Vehicle record not found.");
+    return;
+  }
+
+  const vehicle = registeredVehicles[vehicleIndex];
+
+  const confirmed = confirm(
+    `Are you sure you want to delete ${vehicle.name} (${vehicle.plateNumber})?`
+  );
+
+  if (!confirmed) return;
+
+  registeredVehicles.splice(vehicleIndex, 1);
+
+  renderVehicleTable();
+
+  alert("Vehicle deleted successfully.");
 }
 
 function updateFleetCounters() {
@@ -185,10 +275,20 @@ function initializeVehicleForm() {
     });
   });
 
-  cancelButton.addEventListener("click", () => {
-    vehicleForm.reset();
-    formPanel.hidden = true;
-  });
+cancelButton.addEventListener("click", () => {
+  vehicleForm.reset();
+  editingVehicleId = null;
+  formPanel.hidden = true;
+
+  const heading = formPanel.querySelector("h2, h3");
+  if (heading) heading.textContent = "Add Vehicle";
+
+  const saveButton = vehicleForm.querySelector(
+    'button[type="submit"]'
+  );
+
+  if (saveButton) saveButton.textContent = "Save Vehicle";
+});
 
   vehicleForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -292,10 +392,38 @@ function initializeVehicleForm() {
 
     registeredVehicles.push(vehicle);
 
-    renderVehicleTable();
 
-    vehicleForm.reset();
-    formPanel.hidden = true;
+if (editingVehicleId) {
+  const existingIndex = registeredVehicles.findIndex(
+    item => item.id === editingVehicleId
+  );
+
+  if (existingIndex !== -1) {
+    registeredVehicles[existingIndex] = {
+      ...vehicle,
+      id: editingVehicleId
+    };
+  }
+
+  editingVehicleId = null;
+} else {
+  registeredVehicles.push(vehicle);
+}
+
+renderVehicleTable();
+
+vehicleForm.reset();
+formPanel.hidden = true;
+
+const heading = formPanel.querySelector("h2, h3");
+if (heading) heading.textContent = "Add Vehicle";
+
+const saveButton = vehicleForm.querySelector(
+  'button[type="submit"]'
+);
+
+if (saveButton) saveButton.textContent = "Save Vehicle";
+
 
     alert(
       "Vehicle registered successfully!\n\n" +
